@@ -2,5 +2,7 @@
   X-Robots-Tag: noindex, nofollow
 /magia-en-el-bosque/*
   X-Robots-Tag: noindex, nofollow
+/proyectos/*
+  X-Robots-Tag: noindex, nofollow
 /restaurante/*
   X-Robots-Tag: noindex, nofollow

@@ -1,4 +1,6 @@
 <!doctype html>
+
+
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -17,6 +19,7 @@
   <a class="firma" href="#inicio">Daniel</a>
   <nav aria-label="Principal">
     <a href="#maquetas">Maquetas</a>
+    <a href="#proyectos">Proyectos</a>
     <a href="#tarifas">Tarifas</a>
     <a href="#como-trabajo">Cómo trabajo</a>
     <a href="#contacto" class="cabecera__cta">Contacto</a>
@@ -42,53 +45,78 @@
 
     <div class="escaparates">
       
-      <article class="local" style="--c1: #1f6f78; --c2: #f2a65a;">
-        <div class="toldo" aria-hidden="true"></div>
-        <h3 class="rotulo">Fisio Vitalis</h3>
-        <div class="escaparate">
-          <p class="local__sector">Clínica de fisioterapia</p>
-          <p>Una web de una sola página para pedir cita al momento.</p>
-          <ul><li>Botón de WhatsApp y llamada</li><li>Servicios y horario</li><li>Mapa de cómo llegar</li></ul>
-        </div>
-        <div class="puerta">
-          <a class="boton boton--local" href="fisio-ejemplo/">Abrir la web</a>
-          
-        </div>
-      </article>
+<article class="local" style="--c1: #1f6f78; --c2: #f2a65a;">
+  <a class="pantalla" href="fisio-ejemplo/" aria-label="Abrir la web: Fisio Vitalis">
+    <span class="pantalla__barra" aria-hidden="true"><i></i><i></i><i></i><span>fisio-ejemplo/</span></span>
+    <span class="pantalla__marco"><iframe src="fisio-ejemplo/" title="Vista previa de Fisio Vitalis" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>
+  </a>
+  <div class="local__texto">
+    <p class="local__sector">Clínica de fisioterapia</p>
+    <h3 class="rotulo">Fisio Vitalis</h3>
+    <p class="local__descripcion">Una web de una sola página para pedir cita al momento.</p>
+    <ul><li>Botón de WhatsApp y llamada</li><li>Servicios y horario</li><li>Mapa de cómo llegar</li></ul>
+    <div class="puerta">
+      <a class="boton boton--local" href="fisio-ejemplo/">Abrir la web</a>
       
-      <article class="local" style="--c1: #7d0c14; --c2: #e2e2e2;">
-        <div class="toldo" aria-hidden="true"></div>
-        <h3 class="rotulo">Casa Granate</h3>
-        <div class="escaparate">
-          <p class="local__sector">Restaurante</p>
-          <p>Reservas online con horas libres, carta y un panel desde el que el restaurante lo cambia todo.</p>
-          <ul><li>Reservas con control de aforo y cancelación</li><li>Carta y promociones en español e inglés</li><li>Panel para gestionar reservas, carta, horario, textos y colores</li></ul>
-        </div>
-        <div class="puerta">
-          <a class="boton boton--local" href="restaurante/">Abrir la web</a>
-          
-          <a class="boton boton--linea" href="restaurante/admin/">Entrar al panel</a>
-          <p class="credenciales">Usuario <kbd>demo</kbd>, contraseña <kbd>demo1234</kbd></p>
-          
-        </div>
-      </article>
-      
-      <article class="local" style="--c1: #0f2a20; --c2: #e3bd6a;">
-        <div class="toldo" aria-hidden="true"></div>
-        <h3 class="rotulo">Magia en el bosque</h3>
-        <div class="escaparate">
-          <p class="local__sector">Escuela de magia</p>
-          <p>Una web con personalidad propia para vender cursos.</p>
-          <ul><li>Lista de cursos con nivel y precio</li><li>Carrusel de fotos</li><li>Preguntas frecuentes</li></ul>
-        </div>
-        <div class="puerta">
-          <a class="boton boton--local" href="magia-en-el-bosque/">Abrir la web</a>
-          
-        </div>
-      </article>
       
     </div>
+    
+  </div>
+</article>
+
+<article class="local" style="--c1: #7d0c14; --c2: #e2e2e2;">
+  <a class="pantalla" href="restaurante/" aria-label="Abrir la web: Casa Granate">
+    <span class="pantalla__barra" aria-hidden="true"><i></i><i></i><i></i><span>restaurante/</span></span>
+    <span class="pantalla__marco"><iframe src="restaurante/" title="Vista previa de Casa Granate" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>
+  </a>
+  <div class="local__texto">
+    <p class="local__sector">Restaurante</p>
+    <h3 class="rotulo">Casa Granate</h3>
+    <p class="local__descripcion">Reservas online con horas libres, carta y un panel desde el que el restaurante lo cambia todo.</p>
+    <ul><li>Reservas con control de aforo y cancelación</li><li>Carta y promociones en español e inglés</li><li>Panel para gestionar reservas, carta, horario, textos y colores</li></ul>
+    <div class="puerta">
+      <a class="boton boton--local" href="restaurante/">Abrir la web</a>
+      <a class="boton boton--linea" href="restaurante/admin/">Entrar al panel</a>
+      
+    </div>
+    <p class="credenciales">Panel de prueba: usuario <kbd>demo</kbd>, contraseña <kbd>demo1234</kbd></p>
+  </div>
+</article>
+
+    </div>
   </section>
+
+  
+  <section class="calle calle--proyectos" id="proyectos" aria-labelledby="t-proyectos">
+    <div class="calle__cabeza">
+      <h2 id="t-proyectos">Proyectos</h2>
+      <p>Webs reales de negocios que han confiado en mí, publicadas aquí con su permiso. Es una copia de cómo se ven y funcionan; el panel de gestión de cada negocio es privado.</p>
+    </div>
+
+    <div class="escaparates">
+      
+<article class="local" style="--c1: #0f2a20; --c2: #e3bd6a;">
+  <a class="pantalla" href="proyectos/magia-en-el-bosque/" aria-label="Ver la web: Magia en el bosque">
+    <span class="pantalla__barra" aria-hidden="true"><i></i><i></i><i></i><span>proyectos/magia-en-el-bosque/</span></span>
+    <span class="pantalla__marco"><iframe src="proyectos/magia-en-el-bosque/" title="Vista previa de Magia en el bosque" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></span>
+  </a>
+  <div class="local__texto">
+    <p class="local__sector">Cursos de tarot y velas artesanales</p>
+    <h3 class="rotulo">Magia en el bosque</h3>
+    <p class="local__descripcion">Web real de una escuela de magia: cursos, tienda de velas por encargo y un panel desde el que la dueña lo cambia todo.</p>
+    <ul><li>Cursos con nivel, duración y precio</li><li>Tienda de velas con promociones por fechas</li><li>Panel de gestión propio (no se muestra aquí)</li></ul>
+    <div class="puerta">
+      <a class="boton boton--local" href="proyectos/magia-en-el-bosque/">Ver la web</a>
+      
+      <a class="boton boton--linea" href="https://www.instagram.com/magia_en_el_bosque/" target="_blank" rel="noopener noreferrer">Su Instagram</a>
+    </div>
+    
+  </div>
+</article>
+
+    </div>
+  </section>
+  
 
   <section class="bloque" aria-labelledby="t-incluye">
     <h2 id="t-incluye">Qué incluye una web</h2>
@@ -173,5 +201,16 @@
   <p>© 2026 Daniel</p>
 </footer>
 
+<script>
+  /* Las vistas previas son la web real a tamaño ordenador (1280 px) reducida al ancho de la ficha */
+  (function () {
+    var marcos = document.querySelectorAll('.pantalla__marco');
+    if (!('ResizeObserver' in window)) return;
+    var ro = new ResizeObserver(function (entradas) {
+      entradas.forEach(function (e) { e.target.style.setProperty('--escala', e.contentRect.width / 1280); });
+    });
+    marcos.forEach(function (m) { ro.observe(m); });
+  })();
+</script>
 </body>
 </html>

@@ -61,45 +61,63 @@ section[id] { scroll-margin-top: 80px; }
 .calle__cabeza h2 { font-family: var(--rotulo); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: -.02em; }
 .calle__cabeza p { color: color-mix(in srgb, var(--acera) 75%, var(--tinta)); max-width: 52ch; }
 
-.escaparates { max-width: var(--ancho); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); align-items: stretch; }
+/* Cada ficha: la portada de la web en miniatura (en vivo, dentro de un navegador) y la explicación al lado.
+   Las fichas se alternan: imagen a la izquierda, luego a la derecha… */
+.escaparates { max-width: var(--ancho); margin: 0 auto; display: grid; gap: clamp(3.5rem, 8vw, 6.5rem); }
+.local { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.local:nth-child(even) .pantalla { order: 2; }
 
-.local { display: flex; flex-direction: column; background: var(--c1); color: var(--blanco); border-radius: 6px 6px 0 0; }
-/* Toldo a rayas con el borde ondulado */
-.toldo {
-  height: 46px; border-radius: 6px 6px 0 0;
-  background: repeating-linear-gradient(90deg, var(--c2) 0 26px, var(--blanco) 26px 52px);
-  -webkit-mask: radial-gradient(13px at 50% calc(100% - 13px), #000 98%, transparent) 0 0 / 26px 100% repeat-x,
-                linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 13px) no-repeat;
-          mask: radial-gradient(13px at 50% calc(100% - 13px), #000 98%, transparent) 0 0 / 26px 100% repeat-x,
-                linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 13px) no-repeat;
-  transform-origin: top; animation: desplegar .7s cubic-bezier(.2, .8, .2, 1) both;
+/* El navegador con la vista previa */
+.pantalla {
+  display: block; text-decoration: none; border-radius: 12px; overflow: hidden; background: var(--c1);
+  box-shadow: 16px 16px 0 var(--c2), 0 40px 70px -35px rgb(0 0 0 / .55);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s cubic-bezier(.2, .8, .2, 1);
 }
-.local:nth-child(2) .toldo { animation-delay: .12s; }
-.local:nth-child(3) .toldo { animation-delay: .24s; }
-@keyframes desplegar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.local:nth-child(even) .pantalla { box-shadow: -16px 16px 0 var(--c2), 0 40px 70px -35px rgb(0 0 0 / .55); }
+.pantalla:hover { transform: translateY(-6px); }
+.pantalla__barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; color: color-mix(in srgb, var(--blanco) 80%, var(--c1)); }
+.pantalla__barra i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--blanco) 45%, var(--c1)); }
+.pantalla__barra span {
+  flex: 1; margin-left: 10px; padding: 3px 12px; border-radius: 99px; font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--blanco) 14%, var(--c1));
+}
+.pantalla__marco { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--blanco); }
+.pantalla__marco iframe {
+  position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; pointer-events: none;
+  transform: scale(var(--escala, .5)); transform-origin: 0 0;
+}
 
-.rotulo {
-  padding: 1.1rem 1.3rem 1rem; font-family: var(--rotulo); font-weight: 400; font-size: clamp(1.45rem, 2.3vw, 1.8rem);
-  letter-spacing: -.01em; line-height: 1.1;
+/* La explicación */
+.local__sector {
+  justify-self: start; display: inline-block; margin-bottom: .9rem; padding: .25rem .75rem; border-radius: 99px;
+  background: var(--c1); color: var(--blanco); font-size: .82rem; font-weight: 700; letter-spacing: .02em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blanco) 22%, transparent);
 }
-.escaparate {
-  flex: 1; margin: 0 .8rem; padding: 1.2rem 1.2rem 1.4rem; border-radius: 4px;
-  background: var(--blanco); color: var(--tinta);
-  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--c1) 18%, var(--blanco));
-}
-.local__sector { font-weight: 700; color: var(--c1); margin-bottom: .35rem; }
-.escaparate ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .4rem; font-size: .97rem; }
-.escaparate li { padding-left: 1.1rem; position: relative; }
-.escaparate li::before { content: ""; position: absolute; left: 0; top: .6em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--c2); }
+.rotulo { font-family: var(--rotulo); font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.7rem); letter-spacing: -.02em; line-height: 1.05; margin-bottom: .8rem; }
+.local__descripcion { font-size: 1.12rem; max-width: 46ch; }
+.local__texto ul { margin: 1.3rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .98rem; }
+.local__texto li { padding-left: 1.3rem; position: relative; }
+.local__texto li::before { content: ""; position: absolute; left: 0; top: .55em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c2); }
 
-.puerta { padding: 1rem .8rem 1.2rem; display: grid; gap: .6rem; }
-.puerta .boton { display: block; }
-.boton--local { background: var(--blanco); color: var(--c1); border-color: var(--blanco); }
+.puerta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .7rem; }
+.credenciales { margin-top: .9rem; font-size: .9rem; opacity: .8; }
+
+/* Sobre fondo oscuro (maquetas) */
+.boton--local { background: var(--blanco); color: var(--tinta); border-color: var(--blanco); }
 .boton--local:hover { background: var(--c2); border-color: var(--c2); color: var(--tinta); }
-.puerta .boton--linea { color: var(--blanco); border-color: color-mix(in srgb, var(--blanco) 70%, transparent); }
-.puerta .boton--linea:hover { background: var(--blanco); color: var(--c1); }
-.credenciales { font-size: .9rem; text-align: center; color: color-mix(in srgb, var(--blanco) 85%, var(--c1)); }
-kbd { font-family: inherit; font-weight: 700; background: color-mix(in srgb, var(--blanco) 18%, transparent); padding: .05rem .4rem; border-radius: 4px; }
+.puerta .boton--linea { color: var(--acera); border-color: color-mix(in srgb, var(--acera) 60%, transparent); }
+.puerta .boton--linea:hover { background: var(--acera); color: var(--tinta); }
+kbd { font-family: inherit; font-weight: 700; background: color-mix(in srgb, currentColor 14%, transparent); padding: .05rem .4rem; border-radius: 4px; }
+
+/* Proyectos reales: la misma calle, pero de día (fondo claro) para distinguirla de las maquetas */
+.calle--proyectos { background: var(--acera); color: var(--tinta); border-bottom: 1px solid var(--linea); }
+.calle--proyectos .calle__cabeza p { color: var(--apagado); }
+/* Sobre fondo claro (proyectos) */
+.calle--proyectos .local__texto li::before { background: var(--c1); }
+.calle--proyectos .boton--local { background: var(--c1); color: var(--blanco); border-color: var(--c1); }
+.calle--proyectos .boton--local:hover { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+.calle--proyectos .puerta .boton--linea { color: var(--tinta); border-color: var(--tinta); }
+.calle--proyectos .puerta .boton--linea:hover { background: var(--tinta); color: var(--blanco); }
 
 /* ---------- Bloques de texto ---------- */
 .bloque { max-width: var(--ancho); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--margen) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3rem; }
@@ -165,7 +183,10 @@ kbd { font-family: inherit; font-weight: 700; background: color-mix(in srgb, var
 
 /* ---------- Móvil ---------- */
 @media (max-width: 900px) {
-  .escaparates { grid-template-columns: 1fr; max-width: 520px; }
+  .escaparates { max-width: 640px; }
+  .local { grid-template-columns: 1fr; }
+  .local:nth-child(even) .pantalla { order: 0; box-shadow: 10px 10px 0 var(--c2), 0 40px 70px -35px rgb(0 0 0 / .55); }
+  .pantalla { box-shadow: 10px 10px 0 var(--c2), 0 40px 70px -35px rgb(0 0 0 / .55); }
   .calle__cabeza, .bloque, .tarifas__cabeza, .extras { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
@@ -176,5 +197,6 @@ kbd { font-family: inherit; font-weight: 700; background: color-mix(in srgb, var
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .toldo { animation: none; }
+  .pantalla { transition: none; }
+  .pantalla:hover { transform: none; }
 }
